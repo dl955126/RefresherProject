@@ -29,6 +29,7 @@ public class PlayerMovement : MonoBehaviour
         rb = GetComponent<Rigidbody>();
 
         myHealth.currenthealth = myHealth.maxHealth;
+
     }
 
     // Update is called once per frame
@@ -51,6 +52,7 @@ public class PlayerMovement : MonoBehaviour
         }
 
 
+
     }
 
     public void OnJump(InputAction.CallbackContext ctx)
@@ -60,14 +62,14 @@ public class PlayerMovement : MonoBehaviour
             rb.AddForce(Vector3.up * jumpStrength, ForceMode.Impulse);
             myAnimator.SetTrigger("Jump");
 
-            //test damage
-            Damage();
+         
         }
 
     }
 
     public void OnMovement(InputAction.CallbackContext ctx) 
     {
+
         Vector2 inputVector = ctx.ReadValue<Vector2>();
         movementVector = new Vector3(inputVector.x, 0 ,inputVector.y);
 
@@ -95,7 +97,9 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
+
         rb.AddForce(movementVector * moveSpeed, ForceMode.Acceleration);
+        
     }
 
     public void Damage()
